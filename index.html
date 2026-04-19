@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Image Classifier</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="scripts/webcam.js"></script>
+    <script src="scripts/rps-dataset.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>System Classifier</h1>
+        <p>Neural Network Status: Online</p>
+      </header>
+
+      <div class="phases-layout">
+        <div class="card phase-1">
+          <h2>Phase 1: Video & Data Collection</h2>
+          <div class="subtitle">
+            Grant camera access, add categories and capture at least 35 samples
+            each
+          </div>
+          <div class="video-container">
+            <video
+              autoplay
+              playsinline
+              muted
+              id="wc"
+              width="224"
+              height="224"
+            ></video>
+          </div>
+          <div class="input-controls">
+            <input type="text" id="categoryName" placeholder="Category Name" />
+            <button type="button" id="addCategory" onclick="addCategory()">
+              + Add
+            </button>
+          </div>
+          <br />
+          <div id="categoriesContainer" class="categories-container"></div>
+        </div>
+
+        <div class="card phase-2">
+          <h2>Phase 2: Train Network</h2>
+          <div class="subtitle">Train the classifier on collected samples</div>
+          <button
+            type="button"
+            class="action-btn primary"
+            id="train"
+            onclick="doTraining()"
+            disabled
+          >
+            Train Network
+          </button>
+        </div>
+
+        <div class="card phase-3">
+          <h2>Phase 3: Predict & Export</h2>
+          <div id="dummy">
+            Once training is complete, click 'Start Predicting' to see
+            predictions.
+          </div>
+          <div class="action-buttons">
+            <button
+              type="button"
+              class="action-btn success"
+              id="startPredicting"
+              onclick="startPredicting()"
+              disabled
+            >
+              Predict
+            </button>
+            <button
+              type="button"
+              class="action-btn danger"
+              id="stopPredicting"
+              onclick="stopPredicting()"
+              disabled
+            >
+              Stop
+            </button>
+            <button
+              type="button"
+              class="action-btn download"
+              id="saveModel"
+              onclick="saveModel()"
+              disabled
+            >
+              Export
+            </button>
+          </div>
+          <div id="prediction" class="prediction-box"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script src="scripts/index.js"></script>
+</html>

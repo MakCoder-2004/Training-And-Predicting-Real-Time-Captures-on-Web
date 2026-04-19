@@ -1,0 +1,24 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Output
+*.json
+*.bin
+my_model.json
+my_model.weights.bin
+
+# VS Code environment
+.vscode/
+
+# Node (if used in future)
+node_modules/
+package-lock.json
